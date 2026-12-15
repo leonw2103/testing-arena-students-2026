@@ -88,3 +88,8 @@ def test_filter_by_temperature_invalid_range():
 def test_parse_time_invalid(time_text):
     with pytest.raises(ValueError):
         parse_time(time_text)
+
+
+def test_parse_measurement_integer_instead_of_string():
+    with pytest.raises(ValueError):
+        parse_measurement(12.3)
