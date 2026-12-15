@@ -11,6 +11,8 @@ from weather import (
     parse_measurement,
     parse_time,
 )
+import pytest
+
 
 
 def test_parse_time_regular_time():
@@ -50,3 +52,13 @@ def test_hottest_measurement_with_unique_maximum():
     ]
 
     assert hottest_measurement(measurements) == ("Düsseldorf", 720, 25.0)
+
+def test_filter_by_temperature_invalid_range():
+    measurements = [
+        {"temperature": 20},
+        {"temperature": 25},
+        {"temperature": 30},
+    ]
+
+    with pytest.raises(ValueError):
+        filter_by_temperature(measurements, lower=30, upper=20)
