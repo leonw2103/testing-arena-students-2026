@@ -93,3 +93,16 @@ def test_parse_time_invalid(time_text):
 def test_parse_measurement_integer_instead_of_string():
     with pytest.raises(ValueError):
         parse_measurement(12.3)
+
+def test_parse_measurement_invalid():
+    invalid_lines = [
+        123,                    # falscher Datentyp
+        "Köln;14:21",            # zu wenige Felder
+        "Köln;14:21;21.7;extra", # zu viele Felder
+        ";14:21;21.7",           # kein Stadtname
+        "Köln;14:21;warm",        # Temperatur ungültig
+    ]
+
+    for line in invalid_lines:
+        with pytest.raises(ValueError):
+            parse_measurement(line)
