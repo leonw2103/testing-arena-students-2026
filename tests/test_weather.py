@@ -106,3 +106,33 @@ def test_parse_measurement_invalid():
     for line in invalid_lines:
         with pytest.raises(ValueError):
             parse_measurement(line)
+
+
+def test_filter_by_temperature():
+    measurements = [
+        ("Köln", 500, 10.0),
+        ("Bonn", 600, 20.0),
+        ("Berlin", 700, 30.0),
+        ("Köln", 800, 20.0),
+    ]
+
+    result = filter_by_temperature(measurements, 10.0, 20.0)
+
+    assert result == [
+        ("Köln", 500, 10.0),
+        ("Bonn", 600, 20.0),
+        ("Köln", 800, 20.0),
+    ]
+
+    assert result is not measurements
+    assert measurements == [
+        ("Köln", 500, 10.0),
+        ("Bonn", 600, 20.0),
+        ("Berlin", 700, 30.0),
+        ("Köln", 800, 20.0),
+    ]
+
+
+def test_filter_invalid_range():
+    with pytest.raises(ValueError):
+        filter_by_temperature([], 30.0, 10.0)
