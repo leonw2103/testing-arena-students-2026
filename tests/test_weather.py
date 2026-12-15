@@ -62,3 +62,29 @@ def test_filter_by_temperature_invalid_range():
 
     with pytest.raises(ValueError):
         filter_by_temperature(measurements, lower=30, upper=20)
+
+
+@pytest.mark.parametrize(
+    "time_text",
+    [
+        "",             # komplett leer
+        "1230",         # Doppelpunkt fehlt
+        "12:30:45",     # zu viele Bestandteile
+        ":30",          # Stunde fehlt
+        "12:",          # Minute fehlt
+        "abc:30",       # Stunde nicht numerisch
+        "12:xx",        # Minute nicht numerisch
+        "24:00",        # Stunde zu groß
+        "12:60",        # Minute zu groß
+        "-1:30",        # negative Stunde
+        "12:-1",        # negative Minute
+        "25:30",        # Stunde deutlich zu groß
+        "10:99",        # Minute deutlich zu groß
+        "1.5:30",       # keine ganze Zahl als Stunde
+        "12:3.5",       # keine ganze Zahl als Minute
+        "12::30",       # doppelter Doppelpunkt
+    ],
+)
+def test_parse_time_invalid(time_text):
+    with pytest.raises(ValueError):
+        parse_time(time_text)
